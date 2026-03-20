@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap');
+
+:root {
+    --neon: #00ff88;
+    --dark-bg: #050505;
+    --glass: rgba(15, 15, 15, 0.75);
+    --border: rgba(0, 255, 136, 0.25);
+    --text-muted: rgba(224, 224, 224, 0.6);
+}
+
+* { margin:0; padding:0; box-sizing: border-box; }
+body { font-family: 'Space Grotesk', sans-serif; color: #e0e0e0; background: var(--dark-bg); overflow-x: hidden; }
+
+/* Background */
+.video-bg { position: fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1; }
+#bg-video { width:100%; height:100%; object-fit:cover; filter:brightness(40%); }
+.overlay { position:absolute; top:0; width:100%; height:100%; background: radial-gradient(circle, transparent, #000); }
+
+/* Navigation */
+.glass-nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.5rem 8%; background: var(--glass); backdrop-filter: blur(25px);
+    border-bottom:1px solid var(--border);
+}
+.animated-brain { font-size:2.2rem; color:var(--neon); animation:pulseGlow 3s infinite; }
+@keyframes pulseGlow { 0%,100%{filter:drop-shadow(0 0 2px var(--neon)); transform:scale(1);} 50%{filter:drop-shadow(0 0 15px var(--neon)); transform:scale(1.1);} }
+.logo-text { font-weight:700; letter-spacing:4px; font-size:1.2rem; }
+.logo-text span { color:var(--neon); }
+.menu { display:flex; list-style:none; gap:3.5rem; }
+.menu li { cursor:pointer; font-size:0.85rem; letter-spacing:2px; text-transform:uppercase; opacity:0.6; transition:0.4s; }
+.menu li:hover { opacity:1; color:var(--neon); }
+
+/* Views */
+.view { display:none; padding:6rem 10%; height:85vh; overflow-y:auto; text-align:left; }
+.view.active { display:block; animation:smoothEntry 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+@keyframes smoothEntry { from{opacity:0; filter:blur(10px); transform:translateY(40px);} to{opacity:1; filter:blur(0); transform:translateY(0);} }
+
+/* Hero */
+.glow-text { font-size:4.5rem; font-weight:700; color:#fff; margin-bottom:25px; line-height:1.1; }
+.hero-content p { max-width:750px; line-height:1.8; margin-bottom:40px; font-size:1.1rem; color:var(--text-muted); }
+
+/* Cards & Grid */
+.glass { background:var(--glass); border:1px solid var(--border); border-radius:4px; backdrop-filter:blur(30px); padding:40px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:30px; }
+
+/* Buttons */
+.prime-btn { background:transparent; border:1px solid var(--neon); padding:18px 45px; color:var(--neon); font-weight:600; text-transform:uppercase; letter-spacing:2px; cursor:pointer; transition:0.4s; }
+.prime-btn:hover { background:var(--neon); color:#000; box-shadow:0 0 35px var(--neon); }
+.outline-btn { background:transparent; border:1px solid rgba(255,255,255,0.3); padding:18px 45px; color:#fff; text-transform:uppercase; letter-spacing:2px; cursor:pointer; transition:0.4s; margin-left:20px; }
+.outline-btn:hover { background:rgba(255,255,255,0.1); border-color:#fff; }
+
+/* Contribution Buttons same size */
+.action-btn { margin-top:25px; padding:18px 45px; font-size:1rem; }
+
+/* Vault */
+.big-num { font-size:6rem; font-weight:700; color:var(--neon); text-shadow:0 0 25px var(--neon); margin:15px 0; }
+
+/* Form Elements */
+input, select { background:rgba(255,255,255,0.05); border:1px solid var(--border); padding:18px; color:#fff; width:100%; margin:15px 0; border-radius:4px; font-family:inherit; }
+input:focus { outline:none; border-color:var(--neon); }
+
+/* Modal */
+.modal { display:none; position:fixed; top:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:1000; align-items:center; justify-content:center; }
+.modal-content { max-width:550px; width:90%; text-align:center; }
+
+/* Contribution spacing */
+.glass-form .input-group, .glass-form .sim-box { margin-top:20px; }
+
+/* Responsive */
+@media(max-width:768px){
+    .glass-nav{flex-direction:column;gap:1rem;}
+    .menu{flex-wrap:wrap; justify-content:center; gap:1.5rem;}
+    .view{padding:4rem 6%;}
+}
+@media(max-width:480px){
+    .view{padding:3rem 5%;}
+}
